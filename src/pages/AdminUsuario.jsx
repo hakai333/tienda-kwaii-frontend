@@ -61,7 +61,7 @@ export default function AdminUsuarios() {
 
   return (
     <>
-
+      <Navbar/>
       <div className="container mt-4">
       <h2>Administración de Usuarios</h2>
       <hr />

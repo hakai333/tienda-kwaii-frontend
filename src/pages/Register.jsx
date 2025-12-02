@@ -4,51 +4,58 @@ import Swal from "sweetalert2";
 import axios from "axios";
 
 export default function Register() {
-  const [name, setName] = useState("");
-  const [lastname, setLastname] = useState(""); 
+  const [nombre, setName] = useState("");
+  const [apellido, setLastname] = useState(""); 
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [contrasena, setPassword] = useState("");
   const navigate = useNavigate();
+  const [errors, setErrores] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
+
+  // Validaciones
+  const validate = () => {
+    const newErrores = {};
+    // VALIDAR EMAIL
+    const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!nombre.trim()) {
+      newErrores.nombre = "El nombre es obligatorio!"
+    } 
+    if(!apellido.trim()) {
+      newErrores.apellido = "El apellido es obligatorio!"
+    } 
+    if(!email.trim()) {
+      newErrores.email = "El email es obligatorio!"
+    } else if (!emailValido.test(email)) {
+      newErrores.email = "Formato de email invalido!"
+    }
+
+    // VALIDAR CONTRASENAS
+    if (!contrasena.trim()) {
+      newErrores.contrasena = "La contraseña es obligatoria";
+    } else if (contrasena.length < 6) {
+      newErrores.contrasena = "La contraseña debe tener mínimo 6 caracteres";
+    }
+    
+    setErrores(newErrores);
+    return Object.keys(newErrores).length === 0;
+
+
+
+
+  }
+  
 
   const handleRegister = async () => {
-    // Validaciones
-    if (!name.trim() || !lastname.trim()) {
-      return Swal.fire({
-        title: "Error",
-        text: "Por favor, ingrese su nombre y apellido.",
-        icon: "error",
-        confirmButtonText: "Aceptar",
-        confirmButtonColor: "#dc3545",
-      });
-    }
+    if(!validate()) return;
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email.trim() || !emailRegex.test(email)) {
-      return Swal.fire({
-        title: "Error",
-        text: "Por favor, ingresa un correo válido.",
-        icon: "error",
-        confirmButtonText: "Aceptar",
-        confirmButtonColor: "#dc3545",
-      });
-    }
-
-    if (!password.trim()) {
-      return Swal.fire({
-        title: "Error",
-        text: "Por favor, ingrese su contraseña.",
-        icon: "error",
-        confirmButtonText: "Aceptar",
-        confirmButtonColor: "#dc3545",
-      });
-    }
 
     try {
       const response = await axios.post("http://localhost:8080/auth/register", {
-        nombre: name,
-        apellido: lastname,
+        nombre: nombre,
+        apellido: apellido,
         email: email.trim().toLowerCase(),
-        contrasena: password,
+        contrasena: contrasena,
       });
 
       Swal.fire({
@@ -70,15 +77,42 @@ export default function Register() {
     }
   };
 
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
   return (
     <div className="container mt-5" style={{ maxWidth: "450px" }}>
       <div className="kawaii-card text-center">
         <h2 className="mb-3">🎀 Crear Cuenta 🎀</h2>
-
+        
         <input className="form-control kawaii-input mb-3" placeholder="Ingresa tu nombre" onChange={(e) => setName(e.target.value)} />
+        {errors.nombre && <p className="text-danger"> {errors.nombre}  </p>}
         <input className="form-control kawaii-input mb-3" placeholder="Ingresa tu apellido" onChange={(e) => setLastname(e.target.value)} />
+        {errors.apellido && <p className="text-danger"> {errors.apellido}  </p>}
         <input className="form-control kawaii-input mb-3" type="email" placeholder="Ingresa tu correo" onChange={(e) => setEmail(e.target.value)} />
-        <input className="form-control kawaii-input mb-3" type="password" placeholder="Ingresa tu contraseña" onChange={(e) => setPassword(e.target.value)} />
+        {errors.email && <p className="text-danger"> {errors.email}  </p>}
+
+        <div className="input-group mb-3">
+          <input 
+            className="form-control kawaii-input mb-3" 
+            type={showPassword ? "text" : "password"} 
+            placeholder="Ingresa tu contraseña" 
+            onChange={(e) => setPassword(e.target.value)} />
+          <button
+            className="btn btn-outline-secondary" // Clases de Bootstrap
+            type="button"
+            onClick={togglePasswordVisibility}
+            style={{ height: '48px' }}
+          >
+            
+            <i className={`fas ${showPassword ? "fa-eye-slash" : "fa-eye"}`}></i>
+          </button>
+        </div>
+        
+
+        {errors.email && <p className="text-danger"> {errors.email}  </p>}
 
         <p className="text-center mt-3">
           ¿Ya tienes una cuenta?{" "}

@@ -9,7 +9,7 @@ export default function AdminProductos() {
     nombre: "",
     precio: "",
     stock: "",
-    img: "",
+    imagenUrl: "",
     descripcion: "",
   });
 
@@ -35,7 +35,7 @@ export default function AdminProductos() {
     try {
       await axios.post(URL, nuevoProd);
       Swal.fire("Éxito", "Producto creado correctamente", "success");
-      setNuevoProd({ nombre: "", precio: "", stock: "", img: "", descripcion: "" });
+      setNuevoProd({ nombre: "", precio: "", stock: "", imagenUrl: "", descripcion: "" });
       cargarProductos();
     } catch {
       Swal.fire("Error", "No se pudo crear el producto", "error");
@@ -77,7 +77,7 @@ export default function AdminProductos() {
 
   return (
     <>
-
+    <Navbar/>
         <div className="container mt-4">
       <h2>Administración de Productos</h2>
       <hr />
@@ -112,8 +112,8 @@ export default function AdminProductos() {
         <input
           className="form-control mb-2"
           placeholder="URL Imagen"
-          value={nuevoProd.img}
-          onChange={(e) => setNuevoProd({ ...nuevoProd, img: e.target.value })}
+          value={nuevoProd.imagenUrl}
+          onChange={(e) => setNuevoProd({ ...nuevoProd, imagenUrl: e.target.value })}
         />
 
         <textarea
@@ -206,9 +206,9 @@ export default function AdminProductos() {
 
                 <input
                   className="form-control mb-2"
-                  value={editProd.img}
+                  value={editProd.imagenUrl}
                   onChange={(e) =>
-                    setEditProd({ ...editProd, img: e.target.value })
+                    setEditProd({ ...editProd, imagenUrl: e.target.value })
                   }
                 />
 
