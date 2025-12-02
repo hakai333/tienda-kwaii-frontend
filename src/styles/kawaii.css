@@ -1,0 +1,45 @@
+body {
+  background-color: #FFF0F6;
+  font-family: "Poppins", sans-serif;
+}
+
+.kawaii-card {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+
+.kawaii-btn {
+  background-color: #FFC8DD;
+  border-radius: 15px;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+}
+
+.kawaii-btn:hover {
+  background-color: #CDB4DB;
+}
+
+.navbar-kawaii {
+  background-color: #FFC8DD !important;
+  border-bottom: 3px solid #CDB4DB;
+}
+
+.kawaii-input {
+  border-radius: 15px;
+  padding: 10px;
+  border: 2px solid #CDB4DB;
+}
+
+.kawaii-table th {
+  background-color: #CDB4DB;
+  color: white;
+}
+
+.kawaii-table td {
+  background-color: #ffffff;
+}
